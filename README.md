@@ -1,6 +1,6 @@
 # Neil Stern — personal site
 
-Next.js (App Router) + Tailwind CSS. Single page, no database. The contact form
+Next.js (App Router) + Tailwind CSS. Multi-page static site, no database. The contact form
 sends email through [Resend](https://resend.com) using a Server Action.
 
 ## Run locally
