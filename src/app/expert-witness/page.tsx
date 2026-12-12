@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExpertSettings, ExpertWitness } from "@/components/sections";
 import { CtaBand, PageHero } from "@/components/ui";
-import { expert, images } from "@/lib/content";
+import { expert } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Expert witness",
@@ -16,7 +16,6 @@ export default function Page() {
         label={expert.label}
         title={expert.title}
         intro={expert.intro}
-        image={images.library}
       />
       <ExpertWitness />
       <ExpertSettings />

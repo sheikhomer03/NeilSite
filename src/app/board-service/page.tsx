@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BoardService } from "@/components/sections";
 import { CtaBand, PageHero } from "@/components/ui";
-import { board, images } from "@/lib/content";
+import { board } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Board service",
@@ -16,7 +16,6 @@ export default function Page() {
         label={board.label}
         title={board.title}
         intro={board.intro}
-        image={images.office}
       />
       <BoardService />
       <CtaBand

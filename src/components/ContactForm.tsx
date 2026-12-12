@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 const initial: ContactState = { status: "idle" };
 
 const inputCls =
-  "mt-1.5 w-full rounded-sm border border-line bg-white px-4 py-3 text-ink outline-none transition placeholder:text-muted/60 focus:border-pine focus:ring-2 focus:ring-pine/20 aria-[invalid=true]:border-red-600";
+  "mt-2 w-full rounded-lg border border-white/12 bg-white/[0.04] px-4 py-3 text-white outline-none transition placeholder:text-white/30 hover:border-white/25 focus:border-white/60 focus:bg-white/[0.07] focus:ring-4 focus:ring-white/10 aria-[invalid=true]:border-red-400 [&>option]:bg-[#141416] [&>option]:text-white";
 
 function Field({
   label,
@@ -25,13 +25,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="text-sm font-medium text-ink">
+      <label htmlFor={name} className="text-sm font-medium text-white/75">
         {label}
-        {required && <span className="text-brass"> *</span>}
+        {required && <span className="text-gold"> *</span>}
       </label>
       {children}
       {error && (
-        <p id={`${name}-error`} className="mt-1.5 text-sm text-red-700">
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-red-300">
           {error}
         </p>
       )}
@@ -46,12 +46,15 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="flex h-full flex-col items-center justify-center bg-white p-10 text-center" role="status">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-pine text-white">
+      <div
+        className="flex h-full flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#141416] p-10 text-center"
+        role="status"
+      >
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-black">
           <Icon name="check" className="h-7 w-7" />
         </span>
-        <p className="mt-6 font-display text-3xl">Message sent</p>
-        <p className="mt-2 text-muted">{state.message}</p>
+        <p className="mt-6 text-3xl font-bold tracking-tight">Message sent</p>
+        <p className="mt-2 text-white/60">{state.message}</p>
       </div>
     );
   }
@@ -62,8 +65,12 @@ export function ContactForm() {
     e[k] ? { "aria-invalid": true, "aria-describedby": `${k}-error` } : {};
 
   return (
-    <form action={action} noValidate className="relative grid gap-5 bg-white p-7 shadow-2xl shadow-black/20 sm:p-10">
-      <p className="font-display text-2xl">Send a message</p>
+    <form
+      action={action}
+      noValidate
+      className="relative grid gap-5 rounded-2xl border border-white/10 bg-gradient-to-b from-[#18181b] to-[#111113] p-5 shadow-2xl shadow-black/50 sm:p-10"
+    >
+      <p className="text-2xl font-bold tracking-tight">Send a message</p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="name" error={e.name} required>
@@ -121,8 +128,8 @@ export function ContactForm() {
       </div>
 
       {isExpert && (
-        <div className="grid gap-5 border-l-2 border-gold bg-paper p-5 sm:grid-cols-2">
-          <p className="text-sm text-muted sm:col-span-2">For a conflict check, please list the parties and opposing counsel.</p>
+        <div className="grid gap-5 rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-2">
+          <p className="text-sm text-white/60 sm:col-span-2">For a conflict check, please list the parties and opposing counsel.</p>
           <Field label="Parties involved" name="parties">
             <input id="parties" name="parties" defaultValue={v.parties} className={inputCls} />
           </Field>
@@ -151,13 +158,13 @@ export function ContactForm() {
         </label>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted">
+      <p className="text-xs leading-relaxed text-white/45">
         Counsel: please do not include confidential case details in this form. Sending a message does not
         create an engagement.
       </p>
 
       {state.status === "error" && state.message && (
-        <p role="alert" className="rounded-sm bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
           {state.message}
         </p>
       )}
@@ -165,10 +172,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center gap-2 rounded-sm bg-pine px-7 py-3.5 font-semibold text-white transition hover:bg-pine-dark disabled:opacity-60"
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 sm:w-auto sm:justify-self-start font-semibold text-black shadow-lg shadow-black/30 transition duration-300 hover:bg-gold disabled:opacity-60"
       >
         {pending ? "Sending…" : "Send message"}
-        {!pending && <Icon name="arrow" className="h-4 w-4" />}
+        {!pending && <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />}
       </button>
     </form>
   );

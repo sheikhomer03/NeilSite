@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Credentials, Experience } from "@/components/sections";
 import { CtaBand, PageHero } from "@/components/ui";
-import { experience, images } from "@/lib/content";
+import { experience } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -15,7 +15,6 @@ export default function Page() {
       <PageHero
         label={experience.label}
         title={experience.title}
-        image={images.aisleBright}
       />
       <Experience />
       <Credentials />

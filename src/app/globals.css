@@ -1,70 +1,33 @@
 @import "tailwindcss";
 
+/* Tailwind v4 design tokens (this block is Tailwind's configuration).
+   All styling lives in Tailwind classes in the components.
+   Token names are kept from the original theme:
+   pine* = black tones, brass = warm grey accent on light, gold = platinum accent on dark. */
 @theme {
-  --color-paper: #f6f7f5;
+  --color-paper: #f6f5f2;
   --color-surface: #ffffff;
-  --color-ink: #16201b;
-  --color-muted: #55625b;
-  --color-line: #d9dfda;
-  --color-pine: #1f4d3a;
-  --color-pine-dark: #12301f;
-  --color-pine-deep: #0c2217;
-  --color-mint: #7cc4a0;
-  --color-brass: #8a6a2f;
-  --color-gold: #d2ae66;
+  --color-ink: #0c0c0c;
+  --color-muted: #5f5c57;
+  --color-line: #e3e0da;
+  --color-pine: #0c0c0c;
+  --color-pine-dark: #151515;
+  --color-pine-deep: #08080a;
+  --color-mint: #a3a3a3;
+  --color-brass: #6b665e;
+  --color-gold: #e4dfd5;
 
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-public-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+  --font-modern: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-  }
-
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    line-height: 1.65;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-brass);
-    outline-offset: 3px;
-  }
-}
-
-/* Scroll-reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  --animate-marquee: marquee 50s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }

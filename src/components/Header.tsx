@@ -24,13 +24,15 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "bg-pine-deep/95 shadow-lg shadow-black/10 backdrop-blur" : "bg-transparent"
+        solid ? "border-b border-white/10 bg-pine-deep/90 shadow-lg shadow-black/20 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" onClick={() => setOpen(false)} className="flex flex-col leading-tight text-white">
-          <span className="font-display text-2xl font-semibold">{site.name}</span>
-          <span className="text-[0.66rem] uppercase tracking-[0.2em] text-gold">{site.tagline}</span>
+          <span className="font-display text-xl font-semibold min-[380px]:text-2xl">{site.name}</span>
+          <span className="whitespace-nowrap text-[0.56rem] uppercase tracking-[0.12em] text-gold min-[380px]:text-[0.62rem] min-[380px]:tracking-[0.16em] sm:text-[0.66rem] sm:tracking-[0.2em]">
+            {site.tagline}
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
@@ -51,7 +53,7 @@ export function Header() {
           <Link
             href="/contact"
             aria-current={isActive("/contact") ? "page" : undefined}
-            className="rounded-sm bg-gold px-5 py-2.5 text-sm font-semibold text-pine-deep transition hover:bg-white"
+            className="bg-white px-5 py-2.5 text-sm font-semibold tracking-wide text-black transition duration-300 hover:bg-gold"
           >
             Start a conversation
           </Link>
@@ -63,7 +65,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="p-2 text-white xl:hidden"
+          className="-mr-2 shrink-0 p-2 text-white xl:hidden"
         >
           <Icon name={open ? "close" : "menu"} className="h-7 w-7" />
         </button>

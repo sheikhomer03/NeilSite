@@ -12,18 +12,14 @@ export const site = {
 // Free Unsplash photos (https://unsplash.com/license)
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
 export const images = {
-  produce: u("1542838132-92c53300491e"),
-  market: u("1488459716781-31db52582fe9"),
-  aisle: u("1604719312566-8912e9227c6a"),
   vineyard: u("1506377247377-2a5b3b417ebb"),
   keynote: u("1540575467063-178a50c2df87"),
   justice: u("1589829545856-d10d557cf95f"),
-  library: u("1505664194779-8beaceb93744"),
   books: u("1481627834876-b7833e8f5570"),
-  office: u("1497366216548-37526070297c"),
-  meeting: u("1556761175-5973dc0f32e7"),
-  aisleBright: u("1578916171728-46686eac8d58"),
-  handshake: u("1521791136064-7986c2920216"),
+  boardTable: u("1517048676732-d65bc937f952"),
+  strategy: u("1454165804606-c3d57bc86b40"),
+  gavel: u("1593115057322-e94b77572f20"),
+  stage: u("1505373877841-8d25f7d46678"),
   boardroom: u("1431540015161-0bf868a2d407"),
 };
 
@@ -49,7 +45,7 @@ export const nav: NavItem[] = [
     label: "Advisory",
     summary:
       "Strategy, acquisitions and leadership advice for boards, owners and management teams in retail and food.",
-    image: images.meeting,
+    image: images.strategy,
   },
   {
     href: "/expert-witness",

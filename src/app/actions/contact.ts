@@ -74,7 +74,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     subject: `Website enquiry: ${values.topic} — ${values.name}`,
     text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${values.message}`,
     html: `<table style="font-family:sans-serif;font-size:14px">${rows
-      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#55625b">${k}</td><td>${escapeHtml(v)}</td></tr>`)
+      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#595959">${k}</td><td>${escapeHtml(v)}</td></tr>`)
       .join("")}</table><p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap">${escapeHtml(
       values.message,
     )}</p>`,
