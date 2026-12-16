@@ -472,6 +472,9 @@ export function WhyMe() {
               </Reveal>
             ))}
           </ul>
+          <Reveal delay={200} className="mt-8 border-l-2 border-brass pl-6">
+            <p className="font-display text-2xl leading-snug text-ink">{whyMe.closing}</p>
+          </Reveal>
         </div>
       </div>
     </section>

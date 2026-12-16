@@ -12,7 +12,7 @@ export const site = {
 // Free Unsplash photos (https://unsplash.com/license)
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
 export const images = {
-  vineyard: u("1506377247377-2a5b3b417ebb"),
+  produce: u("1542838132-92c53300491e"),
   keynote: u("1540575467063-178a50c2df87"),
   justice: u("1589829545856-d10d557cf95f"),
   books: u("1481627834876-b7833e8f5570"),
@@ -38,7 +38,7 @@ export const nav: NavItem[] = [
     label: "Experience",
     summary:
       "Founding CEO of Good Food Holdings, CEO of Shafer Vineyards and 34 years as Senior Partner at McMillanDoolittle.",
-    image: images.vineyard,
+    image: images.produce,
   },
   {
     href: "/advisory",
@@ -65,9 +65,9 @@ export const nav: NavItem[] = [
 
 export const hero = {
   eyebrow: "Board director · Retail executive",
-  title: "Accomplished global retail executive with a focus on the food industry.",
+  title: "Accomplished global retail executive and board member with a focus on the food industry.",
   lede:
-    "Former CEO of Good Food Holdings, five premium and natural grocery banners from Seattle to San Diego, and of Shafer Vineyards. Thirty-five years of strategy work with many of the best-known names in retail. I am now taking on board and advisory roles.",
+    "Former CEO of Good Food Holdings and Shafer Vineyards. Led five premium and natural grocery banners from Seattle to San Diego, with revenue growing from $1.4B to $1.8B. More than three decades as a Senior Partner at McMillanDoolittle advising leading retailers and food companies around the world. Now open to additional board and advisory roles.",
   badges: [
     "Former CEO, Good Food Holdings",
     "FMI Board of Directors",
@@ -92,22 +92,22 @@ export const board = {
     {
       icon: "handshake",
       title: "M&A from origination to integration",
-      body: "Led the acquisitions that assembled Good Food Holdings, then the purchase of Shafer Vineyards and two add-on vineyard deals. I have run target selection, diligence, negotiation, close and the integration that follows.",
+      body: "I led the acquisitions that assembled Good Food Holdings. I then led the purchase of Shafer Vineyards by Shinsegae Property, an E-Mart affiliate, and two add-on vineyard deals. I've run every stage: target selection, diligence, negotiation, close, and the integration that follows.",
     },
     {
       icon: "store",
       title: "Multi-banner operations",
-      body: "Centralized systems and processes across five distinct banners while keeping each one local. Built a leadership structure with real bench strength behind it.",
+      body: "I centralized systems and processes across five distinct banners while keeping each one local. I also built a leadership structure with real depth behind it.",
     },
     {
       icon: "building",
       title: "Accountability to a listed parent",
-      body: "Good Food Holdings reports into E-Mart, South Korea's largest retailer, which is listed on the KOSPI. I have worked inside that reporting and governance relationship.",
+      body: "Good Food Holdings reported to E-Mart, South Korea's largest retailer and a KOSPI-listed company. I worked inside that reporting and governance relationship.",
     },
     {
       icon: "chart",
       title: "Public-company exposure as an adviser",
-      body: "Decades of strategy engagements for major listed retailers and consumer companies, including work with their boards and management teams through sales and restructurings.",
+      body: "For more than three decades, I've advised the boards and management teams of major listed retailers and consumer companies on strategy, concepts and growth plans.",
     },
   ],
   current: [
@@ -248,13 +248,13 @@ export const whyMe = {
   label: "Why boards work with me",
   title: "Why boards and companies work with me",
   points: [
-    "I have sat on both sides of the table: as the operator who answers to a board and as a director.",
-    "I have run M&A from origination to integration: target selection, diligence, negotiation, close and integration.",
-    "I have centralized systems across five distinct banners while keeping each one local.",
-    "I have worked inside the reporting and governance relationship with a KOSPI-listed parent, E-Mart.",
-    "I have spent decades advising major listed retailers, their boards and management teams through sales and restructurings.",
-    "I know what good information looks like when a decision is due.",
+    "I've sat on both sides of the boardroom table: as the operator accountable to a board, and as a director.",
+    "I've led M&A end to end, from target selection and diligence through negotiation, close and integration.",
+    "I've centralized systems across five distinct banners while keeping each one local.",
+    "I've worked within the reporting and governance relationship with a KOSPI-listed parent, E-Mart.",
+    "I've advised major retailers and brands on their strategies, concepts and growth plans.",
   ],
+  closing: "I know what good information looks like when a decision is due.",
 };
 
 export const credentials = {
