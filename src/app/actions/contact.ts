@@ -46,6 +46,11 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const to = process.env.CONTACT_TO_EMAIL;
+  // Optional: comma-separated addresses blind-copied (BCC) on every enquiry.
+  const bcc = (process.env.CONTACT_BCC_EMAIL ?? "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
   if (!apiKey || !from || !to) {
     console.error("Contact form: RESEND_API_KEY, CONTACT_FROM_EMAIL or CONTACT_TO_EMAIL is not set.");
     return {
@@ -70,6 +75,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const { error } = await new Resend(apiKey).emails.send({
     from,
     to,
+    ...(bcc.length ? { bcc } : {}),
     replyTo: values.email,
     subject: `Website enquiry: ${values.topic} — ${values.name}`,
     text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${values.message}`,
